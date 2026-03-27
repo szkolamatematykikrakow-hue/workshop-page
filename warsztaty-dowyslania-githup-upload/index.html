@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Królowa Nauk | Elitarne Przygotowanie z Matematyki</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --gold: #C5A059;
+            --navy: #0F172A;
+            --cream: #FDFCFB;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Cinzel', serif;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #E2C284 50%, #C5A059 100%);
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, #C5A059 0%, #E2C284 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .border-gold {
+            border-color: rgba(197, 160, 89, 0.3);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.6));
+        }
+
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-premium:hover::after {
+            left: 100%;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+            border-color: #C5A059;
+        }
+
+        /* Stylizacja dla opinii */
+        .testimonial-card {
+            border-left: 1px solid rgba(197, 160, 89, 0.2);
+            transition: all 0.5s ease;
+        }
+        .testimonial-card:hover {
+            border-left: 1px solid #C5A059;
+            background: #fff;
+        }
+
+        /* Form status styles */
+        #form-status.hidden { display: none; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Nawigacja -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gold">
+        <div class="max-w-7xl mx-auto px-8 h-24 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 gold-gradient flex items-center justify-center text-white shadow-lg rotate-45">
+                    <i class="fas fa-square-root-variable -rotate-45 text-xl"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold tracking-[0.2em] uppercase leading-none">Matematyka</span>
+                    <span class="text-sm font-light tracking-[0.4em] uppercase text-slate-500">Królowa Nauk</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-10 text-[11px] font-semibold uppercase tracking-widest">
+                <a href="#filozofia" class="hover:text-[#C5A059] transition-colors">Metodyka</a>
+                <a href="#programy" class="hover:text-[#C5A059] transition-colors">Programy</a>
+                <a href="#opinie" class="hover:text-[#C5A059] transition-colors">Głos Rodziców</a>
+                <a href="#rezerwacja" class="gold-gradient text-white px-8 py-3 rounded-sm btn-premium shadow-xl">Konsultacja</a>
+            </div>
+
+            <button class="md:hidden text-2xl" id="menu-btn">
+                <i class="fas fa-bars text-slate-700"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sekcja Hero -->
+    <section class="relative h-screen flex items-center pt-24">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&q=80&w=1600" 
+                 class="w-full h-full object-cover" alt="[Tablica z równaniami matematycznymi]">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-8 w-full text-white">
+            <div class="max-w-4xl space-y-10">
+                <div class="inline-flex items-center space-x-4">
+                    <div class="h-[1px] w-12 bg-[#C5A059]"></div>
+                    <span class="text-[#E2C284] uppercase tracking-[0.3em] text-sm">Specjaliści od Matematyki</span>
+                </div>
+                <h1 class="text-6xl md:text-7xl leading-[1.1]">
+                    Logika, <br>Precyzja, <br><span class="gold-text">Sukces.</span>
+                </h1>
+                <p class="text-xl text-slate-300 font-light max-w-2xl leading-relaxed">
+                    Ekskluzywne kursy matematyczne dla uczniów 8. klas oraz maturzystów. Przekuwamy lęk przed liczbami w pewność siebie i wyniki bliskie 100%.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 pt-6">
+                    <a href="#rezerwacja" class="px-10 py-5 gold-gradient text-white uppercase tracking-widest font-bold text-sm btn-premium text-center">
+                        Sprawdź Dostępność
+                    </a>
+                    <a href="#programy" class="px-10 py-5 border border-white text-white uppercase tracking-widest font-bold text-sm hover:bg-white hover:text-slate-900 transition-all text-center">
+                        Poziomy nauczania
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja Statystyk -->
+    <section id="wyniki" class="py-20 bg-white border-b border-gold">
+        <div class="max-w-7xl mx-auto px-8 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+            <div class="space-y-2">
+                <div class="text-4xl font-bold gold-text">+34%</div>
+                <div class="text-[10px] uppercase tracking-widest font-bold text-slate-500">Średni wzrost wyniku</div>
+            </div>
+            <div class="space-y-2">
+                <div class="text-4xl font-bold gold-text">94%</div>
+                <div class="text-[10px] uppercase tracking-widest font-bold text-slate-500">Średnia z egzaminów</div>
+            </div>
+            <div class="space-y-2">
+                <div class="text-4xl font-bold gold-text">100%</div>
+                <div class="text-[10px] uppercase tracking-widest font-bold text-slate-500">Zdawalności matur</div>
+            </div>
+            <div class="space-y-2">
+                <div class="text-4xl font-bold gold-text">Elite</div>
+                <div class="text-[10px] uppercase tracking-widest font-bold text-slate-500">Metoda kształcenia</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja Programów -->
+    <section id="programy" class="py-32 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-24 space-y-4">
+                <span class="text-[#C5A059] uppercase tracking-[0.4em] text-sm">Matematyka bez tajemnic</span>
+                <h2 class="text-4xl font-bold uppercase tracking-widest">Programy Egzaminacyjne</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Ósmoklasista -->
+                <div class="bg-white p-12 border border-slate-100 subject-card transition-all duration-500 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-8">
+                            <i class="fas fa-calculator text-4xl text-[#C5A059]"></i>
+                            <span class="text-[10px] border border-gold px-3 py-1 uppercase tracking-widest font-bold">Szkoła Podstawowa</span>
+                        </div>
+                        <h3 class="text-2xl font-bold uppercase tracking-widest mb-6">Egzamin 8-Klasisty</h3>
+                        <p class="text-slate-500 font-light mb-8">Fundamenty logiki i biegłość w zadaniach otwartych. Przygotowanie do wyścigu o najlepsze licea i technika.</p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-center text-sm font-medium"><i class="fas fa-check text-[#C5A059] mr-3"></i> Geometria w pigułce</li>
+                            <li class="flex items-center text-sm font-medium"><i class="fas fa-check text-[#C5A059] mr-3"></i> Procenty i równania bez błędów</li>
+                            <li class="flex items-center text-sm font-medium"><i class="fas fa-check text-[#C5A059] mr-3"></i> Skuteczne czytanie poleceń</li>
+                        </ul>
+                    </div>
+                    <a href="#rezerwacja" class="inline-block text-center py-4 border border-gold text-[#C5A059] uppercase tracking-widest font-bold text-xs hover:bg-[#C5A059] hover:text-white transition-all">Rozpocznij naukę</a>
+                </div>
+
+                <!-- Matura -->
+                <div class="bg-[#0F172A] p-12 text-white subject-card transition-all duration-500 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-8">
+                            <i class="fas fa-function text-4xl text-[#C5A059]"></i>
+                            <span class="text-[10px] border border-gold px-3 py-1 uppercase tracking-widest font-bold text-[#E2C284]">Szkoła Średnia</span>
+                        </div>
+                        <h3 class="text-2xl font-bold uppercase tracking-widest mb-6">Matura (P+R)</h3>
+                        <p class="text-slate-400 font-light mb-8">Od pewnej podstawy po zaawansowane arkusze rozszerzone. Analiza, optymalizacja i dowody matematyczne.</p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-center text-sm font-medium"><i class="fas fa-check text-[#E2C284] mr-3"></i> Pełne arkusze CKE i autorskie</li>
+                            <li class="flex items-center text-sm font-medium"><i class="fas fa-check text-[#E2C284] mr-3"></i> Warsztaty z dowodzenia twierdzeń</li>
+                            <li class="flex items-center text-sm font-medium"><i class="fas fa-check text-[#E2C284] mr-3"></i> Kurs szybkiego liczenia</li>
+                        </ul>
+                    </div>
+                    <a href="#rezerwacja" class="inline-block text-center py-4 gold-gradient text-white uppercase tracking-widest font-bold text-xs btn-premium">Wybierz poziom</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja Metodyki -->
+    <section id="filozofia" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-8 grid md:grid-cols-2 gap-24 items-center">
+            <div class="space-y-8">
+                <span class="text-[#C5A059] uppercase tracking-[0.4em] text-sm">Dlaczego Matematyka z Nami?</span>
+                <h2 class="text-4xl font-bold uppercase tracking-wider">Metoda <span class="text-[#C5A059]">Syntetyczna</span></h2>
+                <div class="h-1 w-20 gold-gradient"></div>
+                <p class="text-slate-600 leading-relaxed font-light text-lg">
+                    Matematyka to język wszechświata. Uczymy nie tylko wzorów, ale przede wszystkim sposobu myślenia. Nasza metoda syntetyczna łączy teorię z natychmiastowym zastosowaniem w typowych zadaniach egzaminacyjnych.
+                </p>
+            </div>
+            <div class="relative">
+                 <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=800" 
+                     alt="[Abstrakcyjna wizualizacja matematyki]" class="shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja: Opinie Rodziców -->
+    <section id="opinie" class="py-32 bg-white border-t border-gold/10">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid lg:grid-cols-3 gap-16">
+                <div class="space-y-6 lg:sticky lg:top-32 h-fit">
+                    <h2 class="text-3xl font-bold uppercase tracking-widest leading-tight">Oczami <br><span class="gold-text">Rodziców</span></h2>
+                    <p class="text-slate-500 font-light text-sm leading-relaxed">
+                        Zamiast obiecywać, pozwalamy mówić faktom. Sukces ucznia to spokój rodzica. Każda historia to inny punkt startowy, ale wspólny cel.
+                    </p>
+                    <div class="flex space-x-2">
+                        <i class="fas fa-star text-[#C5A059] text-xs"></i>
+                        <i class="fas fa-star text-[#C5A059] text-xs"></i>
+                        <i class="fas fa-star text-[#C5A059] text-xs"></i>
+                        <i class="fas fa-star text-[#C5A059] text-xs"></i>
+                        <i class="fas fa-star text-[#C5A059] text-xs"></i>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 grid md:grid-cols-2 gap-x-12 gap-y-16">
+                    <!-- Opinia 1 -->
+                    <div class="testimonial-card p-8 space-y-4">
+                        <p class="text-slate-700 font-light italic leading-relaxed">
+                            "Największym zaskoczeniem nie był sam wynik z egzaminu (96%), ale to, że syn przestał mówić 'nie potrafię' przed otwarciem zbioru zadań. To była najlepsza inwestycja w jego pewność siebie."
+                        </p>
+                        <div class="pt-4">
+                            <p class="text-[10px] uppercase tracking-widest font-bold text-slate-900">Małgorzata, mama maturzysty</p>
+                            <p class="text-[9px] text-[#C5A059] uppercase tracking-widest">Warszawa</p>
+                        </div>
+                    </div>
+
+                    <!-- Opinia 2 -->
+                    <div class="testimonial-card p-8 space-y-4">
+                        <p class="text-slate-700 font-light italic leading-relaxed">
+                            "Szukaliśmy kogoś, kto zrozumie, że matematyka dla humanisty to wyzwanie emocjonalne. Podejście prowadzących jest niezwykle rzetelne i – co rzadkie – pełne klasy."
+                        </p>
+                        <div class="pt-4">
+                            <p class="text-[10px] uppercase tracking-widest font-bold text-slate-900">Piotr, tata ósmoklasisty</p>
+                            <p class="text-[9px] text-[#C5A059] uppercase tracking-widest">Kraków</p>
+                        </div>
+                    </div>
+
+                    <!-- Opinia 3 (Nowa) -->
+                    <div class="testimonial-card p-8 space-y-4">
+                        <p class="text-slate-700 font-light italic leading-relaxed">
+                            "Córka startowała z dużymi zaległościami po dłuższej nieobecności. W trzy miesiące nadrobili materiał, który w szkole wydawał się nie do przejścia. Rzetelność i konkret."
+                        </p>
+                        <div class="pt-4">
+                            <p class="text-[10px] uppercase tracking-widest font-bold text-slate-900">Anna, mama ósmoklasistki</p>
+                            <p class="text-[9px] text-[#C5A059] uppercase tracking-widest">Wrocław</p>
+                        </div>
+                    </div>
+
+                    <!-- Opinia 4 (Nowa) -->
+                    <div class="testimonial-card p-8 space-y-4">
+                        <p class="text-slate-700 font-light italic leading-relaxed">
+                            "Matura rozszerzona na 92% otworzyła drogę na wymarzoną architekturę. Geometria wykreślna przestała być czarną magią dzięki nieszablonowym tłumaczeniom prowadzącego."
+                        </p>
+                        <div class="pt-4">
+                            <p class="text-[10px] uppercase tracking-widest font-bold text-slate-900">Marek, tata studenta</p>
+                            <p class="text-[9px] text-[#C5A059] uppercase tracking-widest">Poznań</p>
+                        </div>
+                    </div>
+
+                    <!-- Opinia 5 (Nowa) -->
+                    <div class="testimonial-card p-8 space-y-4 md:col-span-2">
+                        <p class="text-slate-700 font-light italic leading-relaxed">
+                            "To nie są zwykłe korepetycje. To system nauki, który uczy planowania i logicznego wyciągania wniosków. Zmiana oceny z 2 na 5 to tylko miły dodatek do całkowitej zmiany mentalności dziecka."
+                        </p>
+                        <div class="pt-4 flex justify-between items-end">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-widest font-bold text-slate-900">Katarzyna, mama licealistki</p>
+                                <p class="text-[9px] text-[#C5A059] uppercase tracking-widest">Gdańsk</p>
+                            </div>
+                            <span class="text-[8px] text-slate-300 tracking-tighter">Weryfikacja: Wynik egzaminu końcowego</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja Formularza -->
+    <section id="rezerwacja" class="py-32 bg-slate-900 text-white relative">
+        <div class="max-w-4xl mx-auto px-8 relative z-10">
+            <div class="text-center mb-16 space-y-6">
+                <h2 class="text-4xl font-bold uppercase tracking-widest">Aplikuj o <span class="gold-text">Miejsce</span></h2>
+                <p class="text-slate-400 font-light max-w-xl mx-auto">Twoje zgłoszenie zostanie przesłane bezpośrednio do naszego systemu rekrutacyjnego w Arkuszu Google.</p>
+            </div>
+
+            <form id="enrollment-form" class="space-y-10" autocomplete="off">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="border-b border-white/20 py-4 focus-within:border-[#C5A059] transition-all">
+                        <label class="text-[9px] uppercase tracking-[0.3em] font-bold text-[#C5A059]">Imię i Nazwisko</label>
+                        <input type="text" name="fullName" required class="w-full bg-transparent pt-3 focus:outline-none font-light" placeholder="Jan Kowalski" minlength="3" maxlength="100" spellcheck="false" autocomplete="off">
+                    </div>
+                    <div class="border-b border-white/20 py-4 focus-within:border-[#C5A059] transition-all">
+                        <label class="text-[9px] uppercase tracking-[0.3em] font-bold text-[#C5A059]">Cele Egzaminacyjne</label>
+                        <select name="examGoal" required class="w-full bg-transparent pt-3 focus:outline-none font-light text-slate-400" spellcheck="false">
+                            <option value="">Wybierz cel...</option>
+                            <option value="Egzamin 8-klasisty">Egzamin 8-klasisty</option>
+                            <option value="Matura Podstawowa">Matura Podstawowa</option>
+                            <option value="Matura Rozszerzona">Matura Rozszerzona</option>
+                            <option value="Olimpiada Matematyczna">Olimpiada Matematyczna</option>
+                        </select>
+                    </div>
+                    <div class="border-b border-white/20 py-4 focus-within:border-[#C5A059] transition-all">
+                        <label class="text-[9px] uppercase tracking-[0.3em] font-bold text-[#C5A059]">E-mail</label>
+                        <input type="email" name="email" required class="w-full bg-transparent pt-3 focus:outline-none font-light" placeholder="kontakt@email.pl" maxlength="254" autocomplete="off">
+                    </div>
+                    <div class="border-b border-white/20 py-4 focus-within:border-[#C5A059] transition-all">
+                        <label class="text-[9px] uppercase tracking-[0.3em] font-bold text-[#C5A059]">Telefon</label>
+                        <input type="tel" name="phone" required class="w-full bg-transparent pt-3 focus:outline-none font-light" placeholder="+48 123 456 789" maxlength="20" pattern="[+0-9\s\-]{9,20}" spellcheck="false" autocomplete="off">
+                    </div>
+                </div>
+
+                <div id="form-status" class="hidden text-center p-4 rounded bg-white/5 border border-white/10 text-sm"></div>
+
+                <div class="text-center">
+                    <button type="submit" id="submit-btn" class="gold-gradient text-white px-20 py-5 uppercase tracking-[0.4em] font-bold text-xs btn-premium shadow-2xl">
+                        Sprawdź Dostępność
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Stopka -->
+    <footer class="bg-white text-slate-900 py-16 px-8 border-t border-gold">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[0.2em] text-slate-400">
+            <div class="flex items-center space-x-3 mb-6 md:mb-0">
+                <div class="w-8 h-8 gold-gradient flex items-center justify-center rotate-45">
+                    <i class="fas fa-plus -rotate-45 text-white text-xs"></i>
+                </div>
+                <span class="text-slate-900 font-bold">Królowa Nauk Premium</span>
+            </div>
+            <span>&copy; 2026 Akademia Matematyki Elitarnej</span>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.startsWith('#') && targetId.length > 1) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const navMenu = document.querySelector('nav .md\\:flex');
+        if (menuBtn && navMenu) {
+            menuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('hidden');
+                navMenu.classList.toggle('flex');
+            });
+        }
+
+        // Logo - scroll to top
+        const logoContainer = document.querySelector('nav .items-center.space-x-3');
+        if (logoContainer) {
+            logoContainer.style.cursor = 'pointer';
+            logoContainer.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // Security: Rate limiting
+        const MAX_SUBMISSIONS_PER_MINUTE = 3;
+        let submissionTimestamps = [];
+        function canSubmit() {
+            const now = Date.now();
+            const oneMinuteAgo = now - 60000;
+            submissionTimestamps = submissionTimestamps.filter(time => time > oneMinuteAgo);
+            return submissionTimestamps.length < MAX_SUBMISSIONS_PER_MINUTE;
+        }
+        function recordSubmission() {
+            submissionTimestamps.push(Date.now());
+        }
+
+        // Security: XSS Prevention
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Security: Validate email
+        function isValidEmail(email) {
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return emailRegex.test(email);
+        }
+
+        // Security: Sanitize
+        function sanitizeInput(input) {
+            return input.trim().replace(/[<>]/g, '');
+        }
+
+        // Form handling
+        const form = document.getElementById('enrollment-form');
+        const statusDiv = document.getElementById('form-status');
+        const submitBtn = document.getElementById('submit-btn');
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz33o1IZXk1QDR9IwR5XFTYaaaETI2pJjE8JfMT-8-4pnckv3u8N5lkoS11P04-pXnT7g/exec';
+
+        if (form) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // Rate limiting
+                if (!canSubmit()) {
+                    statusDiv.classList.remove('hidden');
+                    statusDiv.textContent = 'Za dużo prób wysłania. Spróbuj ponownie za minutę.';
+                    statusDiv.classList.add('text-red-400');
+                    return;
+                }
+
+                // Validation
+                const fullName = form.querySelector('[name="fullName"]');
+                const email = form.querySelector('[name="email"]');
+                const phone = form.querySelector('[name="phone"]');
+                const examGoal = form.querySelector('[name="examGoal"]');
+
+                if (!fullName.value.trim() || !email.value.trim() || !phone.value.trim() || !examGoal.value) {
+                    statusDiv.classList.remove('hidden');
+                    statusDiv.textContent = 'Proszę wypełnić wszystkie wymagane pola.';
+                    statusDiv.classList.add('text-red-400');
+                    return;
+                }
+
+                if (!isValidEmail(email.value.trim())) {
+                    statusDiv.classList.remove('hidden');
+                    statusDiv.textContent = 'Proszę wprowadzić poprawny adres e-mail.';
+                    statusDiv.classList.add('text-red-400');
+                    return;
+                }
+
+                // Sanitize inputs
+                const sanitizedData = {
+                    fullName: sanitizeInput(fullName.value),
+                    email: sanitizeInput(email.value),
+                    phone: sanitizeInput(phone.value),
+                    examGoal: sanitizeInput(examGoal.value),
+                    timestamp: new Date().toISOString()
+                };
+
+                if (!sanitizedData.fullName || sanitizedData.fullName.length < 3) {
+                    statusDiv.classList.remove('hidden');
+                    statusDiv.textContent = 'Imię i nazwisko jest zbyt krótkie.';
+                    statusDiv.classList.add('text-red-400');
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerText = 'Przesyłanie danych...';
+                statusDiv.classList.remove('hidden');
+                statusDiv.textContent = 'Łączenie z systemem rekrutacyjnym...';
+                statusDiv.classList.remove('text-red-400', 'text-[#C5A059]');
+                statusDiv.classList.add('text-white');
+
+                try {
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        cache: 'no-cache',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(sanitizedData),
+                    });
+
+                    statusDiv.innerText = 'Dziękujemy! Twoja aplikacja została zapisana w naszym systemie. Skontaktujemy się z Tobą telefonicznie.';
+                    statusDiv.classList.remove('text-white');
+                    statusDiv.classList.add('text-[#C5A059]');
+                    form.reset();
+                    recordSubmission();
+
+                } catch (error) {
+                    console.error('Błąd wysyłki:', error);
+                    statusDiv.innerText = 'Wystąpił problem z połączeniem. Prosimy spróbować ponownie lub skontaktować się mailowo.';
+                    statusDiv.classList.add('text-red-400');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = 'Sprawdź Dostępność';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
